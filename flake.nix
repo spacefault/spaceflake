@@ -6,12 +6,7 @@
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     lanzaboote.url = "github:nix-community/lanzaboote";
     nixvim.url = "github:nix-community/nixvim";
-    #hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
     hyprlock.url = "github:hyprwm/hyprlock";
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     home-manager = {
       url = "github:nix-community/home-manager/";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -32,32 +27,22 @@
   in {
     formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
     nixosConfigurations = {
-      "school" = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = {inherit inputs outputs myPkgs;};
-        modules = [./profiles/school.nix determinate.nixosModules.default];
-      };
       "gaming" = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = {inherit inputs outputs myPkgs;};
-        modules = [./profiles/gaming.nix determinate.nixosModules.default];
+        modules = [./profiles/gaming.nix];
       };
     };
     homeConfigurations = {
-      "devin@school" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
-        extraSpecialArgs = {inherit inputs outputs myPkgs;};
-        modules = [./home/school.nix];
-      };
       "devin@gaming" = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
         extraSpecialArgs = {inherit inputs outputs myPkgs;};
         modules = [./home/gaming.nix];
       };
-      "devin@pop2" = home-manager.lib.homeManagerConfiguration {
+      "devin@Devins-MacBook-Pro" = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.aarch64-darwin;
         extraSpecialArgs = {inherit inputs outputs;};
-        modules = [./home/pop2.nix];
+        modules = [./home/Devins-MacBook-Pro.nix];
       };
     };
   };

@@ -8,7 +8,6 @@
 }: {
   imports = [
     inputs.lanzaboote.nixosModules.lanzaboote
-    #inputs.hyprland.nixosModules.default
   ];
   # users
   users.users.devin = {
@@ -54,29 +53,19 @@
     ffmpeg
     pavucontrol
     adwaita-icon-theme
-    apple-cursor
     htop
     sbctl
-    killall
-    networkmanagerapplet
     cups-filters
     libimobiledevice
     ifuse
     gcc
     gnumake
     smartmontools
-    gst_all_1.gstreamer
-    gst_all_1.gst-plugins-base
-    gst_all_1.gst-plugins-good
-    gst_all_1.gst-plugins-bad
-    gst_all_1.gst-plugins-ugly
-    gst_all_1.gst-libav
-    gst_all_1.gst-vaapi
     waybar
     pinentry-gnome3
-    lollypop
     myPkgs.find-ld
     gnome-calendar
+    xwayland-satellite
   ];
 
   # moved xdg thing and make sure to use hyprland portal
@@ -95,12 +84,7 @@
 
   programs = {
     # portal polkit and system things
-    hyprland = {
-      enable = true;
-      withUWSM = true;
-      package = pkgs.hyprland;
-      portalPackage = pkgs.xdg-desktop-portal-hyprland;
-    };
+    niri.enable = true;
     gnupg.agent = {
       enable = true;
       pinentryPackage = pkgs.pinentry-gnome3;
@@ -158,6 +142,7 @@
   services = {
     displayManager.sddm = {
       enable = true;
+      wayland.enable = true;
       package = pkgs.kdePackages.sddm;
     };
     tailscale = {
@@ -196,7 +181,7 @@
       openFirewall = true;
     };
     xserver = {
-      enable = true;
+      enable = false;
       xkb.layout = "";
       xkb.variant = "";
       excludePackages = [
@@ -263,14 +248,12 @@
 
         "https://nix-community.cachix.org"
         "https://nix-gaming.cachix.org"
-        "https://hyprland.cachix.org"
       ];
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
 
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
-        "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       ];
     };
     gc = {
@@ -339,8 +322,6 @@
 
   # boot settings
   boot = {
-    initrd.systemd.enable = true;
-    bootspec.enable = true;
     plymouth.enable = false;
     lanzaboote = {
       enable = true;

@@ -30,21 +30,6 @@
     { device = "/dev/disk/by-uuid/31ac0cc5-e7eb-419f-ae2c-f209d364af32";
       fsType = "xfs";
     };
-
-  fileSystems."/export/media" = {
-    device = "/mnt/media";
-    options = [ "bind" ];
-  };
-
-  fileSystems."/export/store" = {
-    device = "/mnt/store";
-    options = [ "bind" ];
-  };
-
-  fileSystems."/export/projects" = {
-    device = "/mnt/projects";
-    options = [ "bind" ];
-  };
   
   boot.initrd.luks.devices."games".device = "/dev/disk/by-uuid/3eb02ae3-d346-49ba-bdd8-b0aeaff1db45";
 

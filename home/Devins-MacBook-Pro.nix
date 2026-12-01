@@ -17,9 +17,7 @@
     ./terminal/neovim.nix
     ./terminal/tmux.nix
     ./terminal/zsh.nix
-    ./terminal/ghostty.nix
     ./programs/nh.nix
-    #./programs/vscode.nix
   ];
 
   programs.home-manager.enable = true;

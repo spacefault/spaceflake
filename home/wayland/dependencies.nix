@@ -1,15 +1,12 @@
 {pkgs, ...}: {
   home.packages = with pkgs; [
-    grimblast
-    grim
     wl-clipboard
     gvfs
     swaylock-effects
     libnotify
     playerctl
     polkit
-    slurp
-    swww
+    awww
     udiskie
     udisks
     wireplumber
@@ -20,7 +17,5 @@
     kdePackages.dolphin
     adwaita-icon-theme
     swaynotificationcenter
-    networkmanagerapplet
-    ghostty
   ];
 }
